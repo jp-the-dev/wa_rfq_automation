@@ -1,0 +1,59 @@
+[
+ {
+  "default": "0",
+  "doctype": "Custom Field",
+  "dt": "WhatsApp Message",
+  "fieldname": "custom_rfq_processed",
+  "fieldtype": "Check",
+  "insert_after": "status",
+  "label": "RFQ Processed",
+  "module": "WA RFQ Automation",
+  "name": "WhatsApp Message-custom_rfq_processed",
+  "search_index": 1
+ },
+ {
+  "doctype": "Custom Field",
+  "dt": "Quotation",
+  "fieldname": "custom_whatsapp_number",
+  "fieldtype": "Data",
+  "insert_after": "contact_mobile",
+  "label": "WhatsApp Number",
+  "module": "WA RFQ Automation",
+  "name": "Quotation-custom_whatsapp_number",
+  "search_index": 1
+ },
+ {
+  "doctype": "Custom Field",
+  "dt": "Quotation",
+  "fieldname": "custom_raw_rfq_text",
+  "fieldtype": "Long Text",
+  "insert_after": "custom_whatsapp_number",
+  "label": "Raw RFQ Text",
+  "module": "WA RFQ Automation",
+  "name": "Quotation-custom_raw_rfq_text"
+ },
+ {
+  "default": "0",
+  "doctype": "Custom Field",
+  "dt": "Quotation",
+  "fieldname": "custom_whatsapp_sent",
+  "fieldtype": "Check",
+  "insert_after": "custom_raw_rfq_text",
+  "label": "WhatsApp Sent",
+  "module": "WA RFQ Automation",
+  "name": "Quotation-custom_whatsapp_sent",
+  "read_only": 1
+ },
+ {
+  "doctype": "Custom Field",
+  "dt": "Quotation",
+  "fieldname": "custom_rfq_batch",
+  "fieldtype": "Link",
+  "insert_after": "custom_whatsapp_sent",
+  "label": "RFQ Batch",
+  "module": "WA RFQ Automation",
+  "name": "Quotation-custom_rfq_batch",
+  "options": "WhatsApp RFQ Batch",
+  "read_only": 1
+ }
+]

@@ -279,3 +279,47 @@ app_license = "mit"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+
+
+# Automated WhatsApp RFQ hooks
+# ----------------------------
+
+after_install = "wa_rfq_automation.setup.setup_rfq_automation"
+after_migrate = "wa_rfq_automation.setup.setup_rfq_automation"
+
+doc_events = {
+	"WhatsApp Message": {
+		"after_insert": "wa_rfq_automation.whatsapp.debounce.on_incoming_message",
+	}
+}
+
+scheduler_events = {
+	"cron": {
+		"* * * * *": [
+			"wa_rfq_automation.whatsapp.debounce.flush_ready_batches",
+		]
+	}
+}
+
+flow_tools = [
+	"wa_rfq_automation.flow.tools.match_erpnext_items",
+]
+
+fixtures = [
+	{
+		"dt": "Custom Field",
+		"filters": [
+			[
+				"name",
+				"in",
+				[
+					"WhatsApp Message-custom_rfq_processed",
+					"Quotation-custom_whatsapp_number",
+					"Quotation-custom_raw_rfq_text",
+					"Quotation-custom_whatsapp_sent",
+					"Quotation-custom_rfq_batch",
+				],
+			]
+		],
+	}
+]
